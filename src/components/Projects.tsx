@@ -2,13 +2,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, TrendingDown, Activity, ShoppingBag } from "lucide-react";
+import olaRideImage from "@/assets/ola-ride-cancellations.jpg.asset.json";
+import hospitalImage from "@/assets/hospital-performance.jpg.asset.json";
 
 const Projects = () => {
   const projects = [
     {
       title: "OLA Ride Cancellation Analysis",
       description: "Identified key reasons and trends for ride cancellations using SQL data processing and Power BI visualization.",
-      image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center",
+      image: olaRideImage.url,
       impact: "20% reduction in cancellation rate",
       technologies: ["SQL", "Power BI", "Data Cleaning", "Trend Analysis"],
       icon: <TrendingDown className="h-6 w-6" />,
@@ -23,7 +25,7 @@ const Projects = () => {
     {
       title: "Hospital Performance Tracker",
       description: "Developed comprehensive Power BI dashboard for tracking key hospital performance metrics and business trends.",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=500&h=300&fit=crop&crop=center",
+      image: hospitalImage.url,
       impact: "25% improvement in decision-making efficiency",
       technologies: ["Power BI", "SQL", "KPI Tracking", "Interactive Dashboards"],
       icon: <Activity className="h-6 w-6" />,
