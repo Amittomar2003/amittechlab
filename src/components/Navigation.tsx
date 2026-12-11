@@ -26,13 +26,13 @@ const Navigation = () => {
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-border/50' 
+        ? 'bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50' 
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center py-4">
           <div className="text-2xl font-bold">
-            <span className={`${isScrolled ? 'text-primary' : 'text-white'} transition-colors`}>
+            <span className="text-primary transition-colors">
               Amit
             </span>
             <span className={`${isScrolled ? 'text-accent' : 'text-accent'} transition-colors`}>
@@ -46,22 +46,13 @@ const Navigation = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className={`font-medium transition-colors hover:text-accent ${
-                  isScrolled ? 'text-foreground' : 'text-white'
-                }`}
+                className="font-medium text-foreground transition-colors hover:text-accent"
               >
                 {item.name}
               </a>
             ))}
             <a href={resumeAsset.url} download="Amit_Tomar_Resume.pdf">
-              <Button 
-                size="sm" 
-                className={`${
-                  isScrolled 
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90' 
-                    : 'bg-white text-primary hover:bg-white/90'
-                } transition-colors`}
-              >
+              <Button size="sm" className="transition-colors">
                 <Download className="mr-2 h-4 w-4" />
                 Resume
               </Button>
@@ -72,7 +63,7 @@ const Navigation = () => {
           <Button
             variant="ghost"
             size="icon"
-            className={`md:hidden ${isScrolled ? 'text-foreground' : 'text-white'}`}
+            className="md:hidden text-foreground"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -81,7 +72,7 @@ const Navigation = () => {
         
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-border/50 shadow-lg">
+          <div className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-md border-b border-border/50 shadow-lg">
             <div className="px-4 py-6 space-y-4">
               {navItems.map((item) => (
                 <a

@@ -99,13 +99,11 @@ const Contact = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-hero relative overflow-hidden">
-      <div className="absolute inset-0 bg-primary/5" />
-      
+    <section className="py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">Let's Work Together</h2>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
+          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">Let's Work Together</h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Ready to transform your data into actionable insights? Let's discuss your next project.
           </p>
         </div>
@@ -114,8 +112,8 @@ const Contact = () => {
           {/* Contact Information */}
           <div className="space-y-8 animate-slide-up">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
-              <p className="text-white/70 text-lg leading-relaxed">
+              <h3 className="text-2xl font-bold text-foreground mb-6">Get In Touch</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed">
                 I'm always interested in discussing new opportunities in data analysis, 
                 business intelligence, and data visualization projects.
               </p>
@@ -123,16 +121,16 @@ const Contact = () => {
             
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
-                <div key={info.label} className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-lg hover:bg-white/15 transition-colors animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                  <div className="text-white">{info.icon}</div>
+                <div key={info.label} className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:bg-muted transition-colors animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div className="text-primary">{info.icon}</div>
                   <div>
-                    <p className="text-white/60 text-sm">{info.label}</p>
+                    <p className="text-muted-foreground text-sm">{info.label}</p>
                     {info.href ? (
-                      <a href={info.href} className="text-white hover:text-accent transition-colors font-medium">
+                      <a href={info.href} className="text-foreground hover:text-primary transition-colors font-medium">
                         {info.value}
                       </a>
                     ) : (
-                      <p className="text-white font-medium">{info.value}</p>
+                      <p className="text-foreground font-medium">{info.value}</p>
                     )}
                   </div>
                 </div>
@@ -140,21 +138,21 @@ const Contact = () => {
             </div>
             
             <div>
-              <h4 className="text-lg font-semibold text-white mb-4">Follow Me</h4>
+              <h4 className="text-lg font-semibold text-foreground mb-4">Follow Me</h4>
               <div className="flex gap-4">
                 {socialLinks.map((social, index) => (
                   <a 
                     key={social.label}
                     href={social.href}
-                    className="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg hover:bg-white/15 transition-all duration-300 hover:scale-105 animate-fade-in"
+                    className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg hover:bg-muted transition-all duration-300 hover:scale-105 animate-fade-in"
                     style={{ animationDelay: `${index * 0.1}s` }}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <div className="text-white">{social.icon}</div>
+                    <div className="text-primary">{social.icon}</div>
                     <div>
-                      <p className="text-white/60 text-xs">{social.label}</p>
-                      <p className="text-white text-sm font-medium">{social.username}</p>
+                      <p className="text-muted-foreground text-xs">{social.label}</p>
+                      <p className="text-foreground text-sm font-medium">{social.username}</p>
                     </div>
                   </a>
                 ))}
@@ -163,9 +161,9 @@ const Contact = () => {
           </div>
           
           {/* Contact Form */}
-          <Card className="bg-white/10 backdrop-blur-sm border-white/20 shadow-2xl animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <Card className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
             <CardHeader>
-              <CardTitle className="text-white text-xl">Send a Message</CardTitle>
+              <CardTitle className="text-foreground text-xl">Send a Message</CardTitle>
             </CardHeader>
             <CardContent>
               <Form {...form}>
@@ -176,15 +174,15 @@ const Contact = () => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-white text-sm font-medium">Name</FormLabel>
+                          <FormLabel className="text-foreground text-sm font-medium">Name</FormLabel>
                           <FormControl>
                             <Input 
                               placeholder="Your Name" 
-                              className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-accent focus:ring-accent"
+                              className="bg-background text-foreground placeholder:text-muted-foreground"
                               {...field}
                             />
                           </FormControl>
-                          <FormMessage className="text-red-300" />
+                          <FormMessage className="text-destructive" />
                         </FormItem>
                       )}
                     />
@@ -194,16 +192,16 @@ const Contact = () => {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-white text-sm font-medium">Email</FormLabel>
+                          <FormLabel className="text-foreground text-sm font-medium">Email</FormLabel>
                           <FormControl>
                             <Input 
                               type="email" 
                               placeholder="your.email@example.com" 
-                              className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-accent focus:ring-accent"
+                              className="bg-background text-foreground placeholder:text-muted-foreground"
                               {...field}
                             />
                           </FormControl>
-                          <FormMessage className="text-red-300" />
+                          <FormMessage className="text-destructive" />
                         </FormItem>
                       )}
                     />
@@ -214,15 +212,15 @@ const Contact = () => {
                     name="subject"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white text-sm font-medium">Subject</FormLabel>
+                        <FormLabel className="text-foreground text-sm font-medium">Subject</FormLabel>
                         <FormControl>
                           <Input 
                             placeholder="Project Discussion" 
-                            className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-accent focus:ring-accent"
+                            className="bg-background text-foreground placeholder:text-muted-foreground"
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage className="text-red-300" />
+                        <FormMessage className="text-destructive" />
                       </FormItem>
                     )}
                   />
@@ -232,23 +230,23 @@ const Contact = () => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white text-sm font-medium">Message</FormLabel>
+                        <FormLabel className="text-foreground text-sm font-medium">Message</FormLabel>
                         <FormControl>
                           <Textarea 
                             placeholder="Tell me about your project or how I can help..." 
                             rows={5}
-                            className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-accent focus:ring-accent resize-none"
+                            className="bg-background text-foreground placeholder:text-muted-foreground resize-none"
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage className="text-red-300" />
+                        <FormMessage className="text-destructive" />
                       </FormItem>
                     )}
                   />
                   
                   <Button 
                     type="submit" 
-                    className="w-full bg-white text-primary hover:bg-white/90 font-semibold group"
+                    className="w-full font-semibold group"
                     disabled={isSubmitting}
                   >
                     <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
